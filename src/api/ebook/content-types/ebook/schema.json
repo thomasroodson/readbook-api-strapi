@@ -1,0 +1,90 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ebooks",
+  "info": {
+    "singularName": "ebook",
+    "pluralName": "ebooks",
+    "displayName": "Ebook"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "cover": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "sku": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "pdf_original": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "files"
+      ]
+    },
+    "epub_original": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "files"
+      ]
+    },
+    "pdf_internal_path": {
+      "type": "string",
+      "required": false,
+      "private": true
+    },
+    "epub_internal_path": {
+      "type": "string",
+      "required": false,
+      "private": true
+    },
+    "html_content": {
+      "type": "text"
+    },
+    "total_pages": {
+      "type": "integer"
+    },
+    "user_ebooks": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::user-ebook.user-ebook",
+      "mappedBy": "ebook"
+    },
+    "chapters": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::chapter.chapter",
+      "mappedBy": "ebook"
+    },
+    "epub_chapters": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::epub-chapter.epub-chapter",
+      "mappedBy": "ebook"
+    }
+  }
+}

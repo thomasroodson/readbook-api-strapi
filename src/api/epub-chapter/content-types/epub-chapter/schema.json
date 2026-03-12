@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "epub_chapters",
+  "info": {
+    "singularName": "epub-chapter",
+    "pluralName": "epub-chapters",
+    "displayName": "EPUB Chapter"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "content_html": {
+      "type": "text",
+      "required": true
+    },
+    "order": {
+      "type": "integer",
+      "required": true,
+      "default": 0
+    },
+    "resource_href": {
+      "type": "string",
+      "required": false
+    },
+    "ebook": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::ebook.ebook",
+      "inversedBy": "epub_chapters",
+      "required": true
+    }
+  }
+}
+

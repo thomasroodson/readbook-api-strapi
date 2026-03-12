@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "chapters",
+  "info": {
+    "singularName": "chapter",
+    "pluralName": "chapters",
+    "displayName": "Chapter"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "content": {
+      "type": "text",
+      "required": true
+    },
+    "order": {
+      "type": "integer",
+      "required": true,
+      "default": 0
+    },
+    "initialPage": {
+      "type": "integer",
+      "required": false
+    },
+    "ebook": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::ebook.ebook",
+      "inversedBy": "chapters",
+      "required": true
+    }
+  }
+}

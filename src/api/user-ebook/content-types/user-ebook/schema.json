@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "user_ebooks",
+  "info": {
+    "singularName": "user-ebook",
+    "pluralName": "user-ebooks",
+    "displayName": "User Ebook"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "ebook": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::ebook.ebook",
+      "inversedBy": "user_ebooks"
+    },
+    "user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "user_ebooks"
+    },
+    "progress_percentage": {
+      "type": "integer"
+    },
+    "last_page_read": {
+      "type": "integer"
+    },
+    "is_completed": {
+      "type": "boolean"
+    },
+    "last_read_at": {
+      "type": "datetime"
+    }
+  }
+}

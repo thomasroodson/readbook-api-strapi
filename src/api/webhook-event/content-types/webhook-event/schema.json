@@ -1,0 +1,44 @@
+{
+  "kind": "collectionType",
+  "collectionName": "webhook_events",
+  "info": {
+    "singularName": "webhook-event",
+    "pluralName": "webhook-events",
+    "displayName": "Webhook Event"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "provider": {
+      "type": "string",
+      "required": true
+    },
+    "event": {
+      "type": "string",
+      "required": true
+    },
+    "external_id": {
+      "type": "string",
+      "required": true
+    },
+    "processed": {
+      "type": "boolean",
+      "default": false
+    },
+    "processed_at": {
+      "type": "datetime"
+    },
+    "payload": {
+      "type": "json"
+    }
+  },
+  "indexes": [
+    {
+      "name": "webhook_unique_event",
+      "columns": ["provider", "external_id"],
+      "type": "unique"
+    }
+  ]
+}

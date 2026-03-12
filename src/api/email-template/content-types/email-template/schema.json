@@ -1,0 +1,28 @@
+{
+    "kind": "collectionType",
+    "collectionName": "email_templates",
+    "info": {
+      "singularName": "email-template",
+      "pluralName": "email-templates",
+      "displayName": "Email Template",
+      "description": "Templates de emails do sistema"
+    },
+    "options": {
+      "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+      "name": {
+        "type": "uid",
+        "required": true
+      },
+      "subject": {
+        "type": "string",
+        "required": true
+      },
+      "html": {
+        "type": "richtext",
+        "required": true
+      }
+    }
+  }
