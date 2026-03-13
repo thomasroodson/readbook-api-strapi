@@ -18,6 +18,10 @@ Mesmo usando GraphQL para dados, a forma mais simples de autenticar é via REST 
 
 - `POST /api/auth/local/register`
 
+> **Importante – quem cria usuários**  
+> - O app **não** cria usuários diretamente; a criação é feita apenas pelo **painel admin** do Strapi ou por **integrações backend** (ex.: Nuvemshop, jobs internos) usando credenciais/tokens próprios.  
+> - O front **nunca envia o campo `role`**. O backend sempre define o role correto.  
+
 **Request**
 
 ```http
